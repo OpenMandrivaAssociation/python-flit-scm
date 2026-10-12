@@ -3,7 +3,7 @@
 
 Name:		python-flit-scm
 Version:	1.7.0
-Release:	1
+Release:	2
 Summary:	A PEP 518 build backend that uses setuptools_scm and flit
 License:	MIT
 Group:		Development/Python
@@ -21,6 +21,10 @@ Requires:	python%{pyver}dist(flit-core) >= 3.5
 %description
 A PEP 518 build backend that uses setuptools_scm to generate a version file
 from your version control system, then flit to build the package.
+
+%build -p
+# The sdist is not a git checkout, so the versioning backend needs the version.
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 %files
 %doc README.md
